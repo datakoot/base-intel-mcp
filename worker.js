@@ -2,7 +2,7 @@
  * Datakoot Base Intel MCP -- read-only on-chain intelligence for AI agents (Base). Keyless.
  * Bindings: KV "RL" (licence-key cache), D1 "QUOTA_DB" (call counter).
  */
-const RPCS = ["https://mainnet.base.org", "https://base-rpc.publicnode.com", "https://base.drpc.org", "https://1rpc.io/base", "https://base-mainnet.public.blastapi.io"]; let RPC_CURSOR = 0;
+const RPCS = ["https://mainnet.base.org", "https://base.drpc.org", "https://base-mainnet.public.blastapi.io", "https://base.gateway.tenderly.co", "https://base-pokt.nodies.app", "https://base.meowrpc.com", "https://base-rpc.publicnode.com", "https://1rpc.io/base"]; let RPC_CURSOR = 0;
 const USDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
 const SERVER_INFO = { name: "base-intel", version: "2.0.0" };
 const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
@@ -16,8 +16,9 @@ async function rpc(method, params) {
   if (n !== null && n > DK_BASE_UP.limit) throw new ToolError("Base RPC is briefly at its fair-use limit on our side to protect the shared public nodes \u2014 retry in a few seconds.");
   let lastErr = "no rpc";
   for (let i = 0; i < RPCS.length + 2; i++) {
+    if (i >= 3) await new Promise((res) => setTimeout(res, Math.min(150 * (i - 2), 600)));
     try {
-      const r = await fetch(RPCS[(RPC_CURSOR + i) % RPCS.length], { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const r = await fetch(RPCS[(RPC_CURSOR + i) % RPCS.length], { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(6000) });
       if (!r.ok) { lastErr = "HTTP " + r.status; continue; }
       const j = await r.json();
       if (j.error) { lastErr = j.error.message || "rpc error"; continue; }
