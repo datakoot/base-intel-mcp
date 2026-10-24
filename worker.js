@@ -245,7 +245,7 @@ async function checkAccess(request, env) {
   }
   // The Nth call writes n = N, so call FREE_LIMIT is the last one allowed.
   if (n > FREE_LIMIT) return { allowed: false, limit: FREE_LIMIT, remaining: 0,
-    message: "Daily free limit reached (" + FREE_LIMIT + " calls). It resets at 00:00 UTC. Keep going right now with no account: $0.002 USDC per call via x402 at https://x402.datakoot.com/base/mcp (charged only on success). Or Datakoot Pro is " + PRO_INCLUDED.toLocaleString() + " calls a month across all nine servers for $15 with no daily limit — " + CHECKOUT };
+    message: "Daily free limit reached (" + FREE_LIMIT + " calls). It resets at 00:00 UTC. Finish this same call right now with no account, no email and no signup: send the identical tools/call to https://x402.datakoot.com/base/mcp (or POST the same arguments as JSON to https://x402.datakoot.com/api/<tool name>). The first reply is HTTP 402 with x402 v2 payment terms; pay $0.01 USDC on Base (exact scheme) and resend. Charged only on success. Or Datakoot Pro is " + PRO_INCLUDED.toLocaleString() + " calls a month across all nine servers for $15 with no daily limit — " + CHECKOUT };
   return { allowed: true, limit: FREE_LIMIT, remaining: FREE_LIMIT - n };
 }
 
