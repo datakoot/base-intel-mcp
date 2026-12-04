@@ -3,7 +3,24 @@
   "name": "com.datakoot/base-onchain-wallet-tokens",
   "title": "Base Intel MCP",
   "description": "Read-only on-chain intelligence for AI agents on Base: balances, tokens, gas, tx status.",
-  "version": "2.1.0",
+  "websiteUrl": "https://datakoot.com/base-intel",
+  "icons": [
+    {
+      "src": "https://datakoot.com/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    },
+    {
+      "src": "https://datakoot.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "version": "2.1.1",
   "repository": {
     "url": "https://github.com/datakoot/base-intel-mcp",
     "source": "github"
