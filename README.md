@@ -1,5 +1,7 @@
 # Base Intel MCP — by Datakoot
 
+[![datakoot/base-intel-mcp MCP server](https://glama.ai/mcp/servers/datakoot/base-intel-mcp/badges/score.svg)](https://glama.ai/mcp/servers/datakoot/base-intel-mcp)
+
 Read-only on-chain intelligence for AI agents on **Base**. No API keys.
 
 Give an agent a Base address, token, or transaction hash and it reads balances, token metadata, gas, and transaction status live from chain.
